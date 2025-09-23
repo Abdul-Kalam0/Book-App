@@ -2,7 +2,7 @@ import React from "react";
 import axios from "axios";
 import { useState } from "react";
 
-const AddMovieForm = () => {
+const AddBookForm = () => {
   const [formData, setFormData] = useState({
     title: "",
     author: "",
@@ -55,112 +55,137 @@ const AddMovieForm = () => {
     }
   };
 
-  console.log(formData);
+  // console.log(formData);
 
   return (
     <>
-      <div>
-        <h1>Add New Book</h1>
-        <form onSubmit={submitHandle}>
-          <label htmlFor="title">Title: *</label> <br />
-          <input
-            id="title"
-            name="title"
-            value={formData.title}
-            type="text"
-            required={true}
-            onChange={changeHandle}
-          />
-          <br />
-          <br />
-          <label htmlFor="author">Author: *</label> <br />
-          <input
-            id="author"
-            name="author"
-            value={formData.author}
-            type="text"
-            required={true}
-            onChange={changeHandle}
-          />
-          <br />
-          <br />
-          <label htmlFor="publishedYear">Published Year:</label> <br />
-          <input
-            id="publishedYear"
-            name="publishedYear"
-            value={formData.publishedYear}
-            type="number"
-            required={true}
-            onChange={changeHandle}
-          />
-          <br />
-          <br />
-          <label htmlFor="genre">Genre:</label> <br />
-          <input
-            id="genre"
-            name="genre"
-            value={formData.genre}
-            type="text"
-            required={true}
-            onChange={changeHandle}
-          />
-          <br />
-          <br />
-          <label htmlFor="language">Language:</label> <br />
-          <input
-            id="language"
-            name="language"
-            value={formData.language}
-            type="text"
-            onChange={changeHandle}
-          />
-          <br />
-          <br />
-          <label htmlFor="country">Country:</label> <br />
-          <input
-            id="country"
-            name="country"
-            value={formData.country}
-            type="text"
-            onChange={changeHandle}
-          />
-          <br />
-          <br />
-          <label htmlFor="rating">Rating (1-10):</label> <br />
-          <input
-            id="rating"
-            name="rating"
-            value={formData.rating}
-            type="number"
-            onChange={changeHandle}
-          />
-          <br />
-          <br />
-          <label htmlFor="summary">summary:</label> <br />
-          <input
-            id="summary"
-            name="summary"
-            value={formData.summary}
-            type="text"
-            onChange={changeHandle}
-          />
-          <br />
-          <br />
-          <label htmlFor="coverImageUrl">coverImageUrl:</label> <br />
-          <input
-            id="coverImageUrl"
-            name="coverImageUrl"
-            value={formData.coverImageUrl}
-            type="text"
-            onChange={changeHandle}
-          />
-          <br />
-          <br />
-          <button type="submit">Submit</button>
-        </form>
-      </div>
+      <main className="bg-dark text-white">
+        <div className="container py-4">
+          <h1>Add New Book</h1>
+          <form onSubmit={submitHandle}>
+            <div className="form-group">
+              <label htmlFor="title">
+                Title: <span className="text-danger fs-3">*</span>
+              </label>
+              <br />
+              <input
+                id="title"
+                name="title"
+                value={formData.title}
+                type="text"
+                required={true}
+                className="form-control"
+                onChange={changeHandle}
+              />
+            </div>
+            <br />
+            <div className="form-group">
+              <label htmlFor="author">Author: *</label> <br />
+              <input
+                id="author"
+                name="author"
+                value={formData.author}
+                type="text"
+                required={true}
+                className="form-control"
+                onChange={changeHandle}
+              />
+            </div>
+            <br />
+            <div className="form-group">
+              <label htmlFor="publishedYear">Published Year:</label> <br />
+              <input
+                id="publishedYear"
+                name="publishedYear"
+                value={formData.publishedYear}
+                type="number"
+                required={true}
+                className="form-control"
+                onChange={changeHandle}
+              />
+            </div>
+            <br />
+            <div className="form-group">
+              <label htmlFor="genre">Genre:</label> <br />
+              <input
+                id="genre"
+                name="genre"
+                value={formData.genre}
+                type="text"
+                required={true}
+                className="form-control"
+                onChange={changeHandle}
+              />
+            </div>
+            <br />
+            <div className="form-group">
+              <label htmlFor="language">Language:</label> <br />
+              <input
+                id="language"
+                name="language"
+                value={formData.language}
+                type="text"
+                className="form-control"
+                onChange={changeHandle}
+              />
+            </div>
+            <br />
+            <div className="form-group">
+              <label htmlFor="country">Country:</label> <br />
+              <input
+                id="country"
+                name="country"
+                value={formData.country}
+                type="text"
+                className="form-control"
+                onChange={changeHandle}
+              />
+            </div>
+            <br />
+            <div className="form-group">
+              <label htmlFor="rating">Rating (1-10):</label> <br />
+              <input
+                id="rating"
+                name="rating"
+                value={formData.rating}
+                type="number"
+                className="form-control"
+                onChange={changeHandle}
+              />
+            </div>
+            <br />
+            <div className="form-group">
+              <label htmlFor="summary">summary:</label> <br />
+              <input
+                id="summary"
+                name="summary"
+                value={formData.summary}
+                type="text"
+                className="form-control"
+                onChange={changeHandle}
+              />
+            </div>
+            <br />
+            <div className="form-group">
+              <label htmlFor="coverImageUrl">coverImageUrl:</label> <br />
+              <input
+                id="coverImageUrl"
+                name="coverImageUrl"
+                value={formData.coverImageUrl}
+                type="text"
+                className="form-control"
+                onChange={changeHandle}
+              />
+            </div>
+            <br />
+            <button type="submit" className="btn btn-primary">
+              Submit
+            </button>
+          </form>
+        </div>
+      </main>
     </>
   );
 };
 
-export default AddMovieForm;
+export default AddBookForm;

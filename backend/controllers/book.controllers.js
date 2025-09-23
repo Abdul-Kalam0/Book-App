@@ -52,4 +52,33 @@ const getBookByTitle = async (req, res) => {
   }
 };
 
-export { createBook, getAllBooks, getBookByTitle };
+const deleteBookById = async (req, res) => {
+  const { bookId } = req.params;
+  try {
+    if (!bookId)
+      return res
+        .status(400)
+        .json({ success: false, message: "Book Id required" });
+    const book = await BookModel.findByIdAndDelete(bookId);
+    if (!book)
+      return res
+        .status(404)
+        .json({ success: false, message: "Book does not exist" });
+    const books = await BookModel.find();
+    res.status(200).json({
+      success: true,
+      message: "Book deleted successfully",
+      books: books,
+    });
+  } catch (error) {
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
+  }
+};
+
+export { createBook, getAllBooks, getBookByTitle, deleteBookById };
